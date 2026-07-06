@@ -100,8 +100,8 @@ export function GlobeView() {
         }}
         width={windowSize.width}
         height={windowSize.height}
-        globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-        backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+        globeImageUrl="https://unpkg.com/three-globe/example/img/earth-night.jpg"
+        backgroundImageUrl="https://unpkg.com/three-globe/example/img/night-sky.png"
 
         // Location Markers
         pointsData={markersData}
@@ -112,7 +112,10 @@ export function GlobeView() {
 
         // Wavefront Paths
         pathsData={pathsData}
+        pathPoints="coords"
         pathColor={(d: any) => [d.color, d.color]} // from, to
+        pathPointLat={(p: any) => p[0]}
+        pathPointLng={(p: any) => p[1]}
         pathPointAlt={(p: any) => p[2]}
         pathResolution={2}
         pathStroke={2}
